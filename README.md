@@ -5,6 +5,9 @@
 
 [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1RVX-o9I8znlKH8RdGShRPOtEgzm_5LwW?usp=sharing)
 
+**Repositorio:** https://github.com/MiguelN14Z/ML_Grupo6 · **Notebook en Colab:** https://colab.research.google.com/drive/1RVX-o9I8znlKH8RdGShRPOtEgzm_5LwW?usp=sharing
+
+> ⚠️ Repositorio **privado**. Los datos provienen de anuncios públicos y se usan solo con fines académicos dentro del curso. El resultado es una estimación del **precio de oferta**, no un avalúo profesional.
 
 ---
 
