@@ -1,0 +1,224 @@
+Fuentes, criterios de búsqueda y definición del sector — Grupo 6
+================================================================
+
+Sector: Valle de los Chillos
+----------------------------
+
+Definición usada: parroquias del DMQ al suroriente de Quito (Conocoto, Alangasí, La Merced,
+Amaguaña, Guangopolo, Píntag) y el cantón Rumiñahui completo (Sangolquí, San Rafael, San Pedro de
+Taboada, Cotogchoa, Rumipamba, etc.). No pretende ser una división administrativa exhaustiva; las
+etiquetas aceptadas por portal están abajo y en scraping/config.py.
+
+Tipos incluidos: casas y departamentos en venta con precio en USD. Excluidos: arriendos, terrenos,
+locales, oficinas y proyectos inmobiliarios (anuncios de desarrollos con "desde USD …", que no
+corresponden a un inmueble concreto).
+
+Portales
+--------
+
+* Plusvalía
+    URL de búsqueda: https://www.plusvalia.com/venta/{casas|departamentos}/pichincha/quito/{zona}
+    Etiquetas de ubicación aceptadas: los-chillos, conocoto, sangolqui, san-rafael, alangasi,
+      la-armenia, ruminahui, capelo, el-tingo, fajardo, amaguana, la-merced, el-triangulo,
+      guangopolo
+    Paginación / límites: robots.txt permite solo hasta la página 5 (150 anuncios por búsqueda). Las
+      búsquedas con más resultados se dividen por rango de precio (?price=min,max).
+
+* Properati
+    URL de búsqueda:
+      https://www.properati.com.ec/s/{valle-los-chillos|ruminahui}/{casa|departamento}/venta
+    Etiquetas de ubicación aceptadas: zona "Valle Los Chillos" (Conocoto, Alangasí, La Merced, San
+      Rafael, Guangopolo, Píntag) y cantón Rumiñahui
+    Paginación / límites: Sin límite de páginas en robots.txt.
+
+* RE/MAX
+    URL de búsqueda: https://www.remax.com.ec/listings/buy?page=N&pageSize=100 (todo el país)
+    Etiquetas de ubicación aceptadas: geoLabel en cantón Rumiñahui, o cantón Quito con parroquia
+      Conocoto, Alangasí, La Merced, Amaguaña, Guangopolo, Píntag, La Armenia o El Tingo
+    Paginación / límites: Firewall: responde HTTP 202 vacío si hay demasiadas peticiones; el scraper
+      se detiene y se retoma luego.
+
+Etiquetas de Plusvalía revisadas y excluidas (la revisión se hizo leyendo las direcciones de los
+anuncios):
+
+* amagasi
+    Motivo: Amagasí del Inca, norte de Quito (no es Alangasí)
+
+* rumipamba
+    Motivo: barrio Rumipamba del norte de Quito (Av. América, Mañosca)
+
+* san-fernando
+    Motivo: urbanización San Fernando, noroccidente de Quito
+
+* via-intervalles
+    Motivo: anuncios del lado de Cumbayá/Tumbaco
+
+Resultado de la extracción (23-nov-2026)
+----------------------------------------
+
+* Plusvalía
+    Resultado: Extracción completa: 1.001 tarjetas leídas en 23 búsquedas (14 zonas ×
+      casas/departamentos).
+
+* Properati
+    Resultado: El sitio respondió HTTP 401 al acceso automatizado desde la primera página, el
+      23-nov-2026 y de nuevo el 30-nov-2026. Conforme a la consigna, no se intentó evadir el
+      bloqueo.
+
+* RE/MAX
+    Resultado: El firewall respondió HTTP 403 el 23-nov-2026 y de nuevo en un segundo intento el
+      30-nov-2026: el bloqueo al acceso automatizado es permanente. No se evadió.
+
+Consecuencia: el dataset proviene de una sola fuente (Plusvalía). Esto es un sesgo a discutir:
+refleja el inventario y el tipo de anunciante de ese portal.
+
+Portales evaluados y descartados: Vive1 (redirige a Plusvalía, mismo inventario), iCasas (comparte
+inventario con Properati), MercadoLibre (muy pocos anuncios en el sector).
+
+Deduplicación
+-------------
+
+Una publicación se considera el mismo inmueble que otra si tienen igual tipo, precio y dormitorios,
+no se contradicen en baños ni estacionamientos publicados, y además:
+
+- mismo portal: área igual (±1 % o ±1 m²) y descripción similar (índice de Jaccard de palabras ≥
+  0,5). La primera versión (solo precio + dormitorios + área ±3 %) unía casas distintas de un mismo
+  conjunto o de conjuntos parecidos (mismo precio y área, distinta calle y descripción), algo
+  frecuente en Los Chillos; al revisar los pares, los que tenían similitud de texto < 0,5 eran
+  inmuebles distintos y los de > 0,8 eran republicaciones.
+- portales distintos: alguna área coincide con ±3 % o las coordenadas están a < 150 m.
+
+Las publicaciones del mismo inmueble comparten id_inmueble; el archivo intermedio
+data/publicaciones.csv (generado por scraping/unir.py, no incluido en la entrega) tiene una fila por
+anuncio para auditar la deduplicación.
+
+Limpieza (scraping/limpieza.py)
+-------------------------------
+
+Cada paso queda en data/bitacora_limpieza.csv y cada registro afectado, con su motivo, en
+data/registros_modificados.csv. Las decisiones caso por caso están en el código, identificadas por
+el id del anuncio en el portal.
+
+* C1
+    Regla: Área igual al precio → faltante (se copió el precio en el campo de área)
+    Tipo: corrección
+
+* C2
+    Regla: Área ≥ 10.000 m² en vivienda < USD 400.000 → dividir para 1.000 (el decimal "171.84" se
+      leyó como miles)
+    Tipo: corrección
+
+* C3
+    Regla: Área < 15 m² → faltante (error de captura)
+    Tipo: corrección
+
+* C4
+    Regla: Revisión manual: área según la descripción, dormitorios imposibles, tipo mal categorizado
+    Tipo: corrección
+
+* E1
+    Regla: Precio < USD 10.000 (no es un precio de venta plausible; p. ej. "USD 1")
+    Tipo: exclusión
+
+* E2
+    Regla: Fuera del sector según la descripción (Puengasí, Nayón, norte de Quito)
+    Tipo: exclusión
+
+* E2b
+    Regla: Pin del mapa al norte de lat −0,22 (Quito urbano) y ni la dirección ni la descripción
+      mencionan un lugar de Los Chillos (p. ej. la etiqueta 'Rumiñahui' de Plusvalía incluye el
+      barrio La Rumiñahui del norte de Quito)
+    Tipo: exclusión
+
+* E3
+    Regla: Multi-unidad: casa rentera o varias viviendas vendidas juntas
+    Tipo: exclusión
+
+* E4
+    Regla: Uso comercial (clínica, "propiedad comercial")
+    Tipo: exclusión
+
+* E5
+    Regla: Superficie o terreno > 5.000 m² (finca, hacienda, lote para proyecto)
+    Tipo: exclusión
+
+* E6
+    Regla: Datos estructurados que contradicen la descripción sin forma de saber cuál es correcto
+    Tipo: exclusión
+
+* C5
+    Regla: La misma coordenada exacta aparece en 5 o más anuncios (punto por defecto del portal) →
+      coordenada faltante
+    Tipo: corrección
+
+* C6
+    Regla: El pin cae fuera de la caja del valle (lat −0,42 a −0,24; lon −78,53 a −78,33) pero el
+      texto ubica la vivienda en Los Chillos → coordenada faltante
+    Tipo: corrección
+
+* D1
+    Regla: Parroquia deducida del texto cuando el portal no la da y se menciona una sola
+    Tipo: derivada
+
+No se eliminaron precios por ser extremos (p. ej. casas de USD 900.000): eso sería filtrar con la
+variable objetivo. Los valores extremos reales se tratan en el modelado (p. ej. con transformación
+logarítmica del precio). Ninguna regla aprende de los datos (no hay umbrales por cuantiles), así que
+la limpieza puede aplicarse antes de separar entrenamiento y prueba.
+
+Los candidatos de E2–E4 se buscaron por palabras clave ("rentera", "edificio", "dos casas",
+"propiedad comercial", nombres de barrios de otras zonas) y luego se revisaron a mano, porque las
+palabras clave solas dan falsos positivos ("conjunto de 4 casas", "departamento en edificio", "cerca
+de clínicas").
+
+Las suites se mantienen como departamentos (son unidades de vivienda pequeñas) y se marcan con
+es_suite.
+
+Coordenadas y características de la ficha
+-----------------------------------------
+
+- Coordenadas: el pin del mapa de cada ficha de Plusvalía (mapLatOf/mapLngOf, en base64). Se
+  revisaron con C5, C6 y E2b; quedan 670 de 927 viviendas con coordenada confiable
+  (coord_confiable).
+- Características generales: el bloque generalFeatures de la ficha, guardado en caracteristicas y
+  expandido en las columnas car_* (ver diccionario). car_precio_negociable no se usa como predictor.
+
+Cómo se identificó el tipo de inmueble
+--------------------------------------
+
+- Plusvalía y Properati: por la categoría de la búsqueda (casas / departamentos). Si se descarga la
+  ficha, se compara con el tipo declarado en ella (JSON-LD House / Apartment en Plusvalía; "Tipo de
+  vivienda" en Properati). Si no coinciden, el anuncio se excluye y se cuenta en la bitácora (paso
+  5).
+- RE/MAX: campo type (casa, departamento; se excluyen terreno, house_comercial, local_comercial,
+  etc.).
+- Casos ambiguos a revisar en el EDA: "casa rentera" o "casa con departamentos" (varias unidades en
+  un solo anuncio), suites anunciadas como departamento, quintas anunciadas como casa con terreno
+  muy grande.
+
+Fechas de extracción
+--------------------
+
+Cada fila guarda fecha_extraccion. Anotar aquí el rango real al correr el proceso:
+
+- Listados (Plusvalía): 2026-11-23
+- Fichas individuales: primera descarga 2026-11-23; segunda descarga, sin el parámetro n_src y con
+  coordenadas y características, 2026-12-02 (es la que usa el dataset)
+
+Extracción responsable
+----------------------
+
+    Corrección (2-dic-2026). La primera descarga de fichas de Plusvalía (23-nov) usó las URLs tal
+    como aparecen en el listado, con el parámetro de seguimiento ?n_src=..., que el robots.txt del
+    sitio prohíbe (Disallow: *n_src=*). La página es la misma, pero se corrigió el scraper para
+    pedir siempre la URL sin parámetros, y las fichas se volvieron a descargar así (además, esta
+    segunda descarga obtiene las coordenadas del mapa y las características generales de cada
+    anuncio).
+
+- Uso exclusivamente académico; repositorio y datos privados.
+- Se respeta robots.txt y se espera 3–6 s entre peticiones.
+- Si un sitio bloquea, el proceso se detiene: no se evaden bloqueos, autenticación ni CAPTCHA.
+- No se guardan nombres, teléfonos ni correos de anunciantes. Las descripciones se limpian de
+  teléfonos, correos y enlaces; aun así pueden contener nombres propios en texto libre, por eso el
+  dataset no se publica.
+- No se guardan páginas HTML originales ni capturas de pantalla.
+- Antes de correr, revisar los términos de uso vigentes de cada sitio.
