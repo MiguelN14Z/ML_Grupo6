@@ -1,0 +1,264 @@
+id_inmueble,id_anuncio,accion,paso,motivo
+CH00288,151333319,corregido: area_total_portal_m2 72000.0 -> nan,C1. area_total_portal_m2 = precio,área igual al precio
+CH00372,149265868,corregido: area_construccion_m2 171840.0 -> regla,C2. area_construccion_m2 escala,decimal leído como separador de miles
+CH00726,149223454,corregido: area_construccion_m2 283690.0 -> regla,C2. area_construccion_m2 escala,decimal leído como separador de miles
+CH00372,149265868,corregido: area_total_portal_m2 171840.0 -> regla,C2. area_total_portal_m2 escala,decimal leído como separador de miles
+CH00726,149223454,corregido: area_total_portal_m2 283690.0 -> regla,C2. area_total_portal_m2 escala,decimal leído como separador de miles
+CH00539,151283876,corregido: area_construccion_m2 5.0 -> nan,C3. area_construccion_m2 mínima,área implausible
+CH00544,145841788,corregido: area_total_portal_m2 1.0 -> nan,C3. area_total_portal_m2 mínima,área implausible
+CH00726,149223454,corregido: area_construccion_m2 283.69 -> 133.81,C4. revisión manual (area_construccion_m2),la descripción dice 133.81 m² de área habitable
+CH00532,149008693,corregido: dormitorios 20.0 -> nan,C4. revisión manual (dormitorios),20 dormitorios no es coherente con 325 m²; se deja como faltante
+CH00540,151633545,corregido: tipo casa -> departamento,C4. revisión manual (tipo),"categoría casa, pero el anuncio es un departamento de 96 m²"
+CH00958,148665764,corregido: tipo departamento -> casa,C4. revisión manual (tipo),"categoría departamento, pero es una 'casa unifamiliar de tres plantas'"
+CH00905,90059954,corregido: tipo departamento -> casa,C4. revisión manual (tipo),"categoría departamento, pero es una 'quinta de lujo' de 841 m² en 5.000 m² de terreno"
+CH00888,149741074,corregido: tipo departamento -> casa,C4. revisión manual (tipo),"categoría departamento, pero es una casa dentro de un 'conjunto privado de seis casas'"
+CH00949,147799862,corregido: tipo departamento -> casa,C4. revisión manual (tipo),"categoría departamento, pero es una 'quinta tradicional con jardines amplios'"
+CH00937,151650473,corregido: tipo departamento -> casa,C4. revisión manual (tipo),"categoría departamento, pero es una 'amplia y cómoda casa' en Coopedac, Sangolquí"
+CH00807,146955374,excluido,E1. precio no plausible,precio USD 1
+CH00007,150712874,excluido,E2. fuera del sector,Puengasí (Quito urbano)
+CH00011,151568111,excluido,E2. fuera del sector,Edén del Valle – Puengasí (Quito urbano)
+CH00377,151275618,excluido,E2. fuera del sector,Nayón (nororiente de Quito)
+CH00885,151622211,excluido,E2. fuera del sector,Alma Lojana – Puengasí (Quito urbano)
+CH00955,150080857,excluido,E2. fuera del sector,"Edificio Aleph, 'norte de Quito' según la descripción"
+CH00016,150865219,excluido,E2b. fuera del sector (coordenadas),"lat -0.061, lon -78.421; dirección: Miguel Medina y Eloy Alfaro 371"
+CH00277,150945401,excluido,E2b. fuera del sector (coordenadas),"lat -0.218, lon -78.512; dirección: Sebastian de Benalcazar"
+CH00356,150419995,excluido,E2b. fuera del sector (coordenadas),"lat -0.150, lon -78.473; dirección: MANUEL  LIZARZABURO"
+CH00802,149149088,excluido,E2b. fuera del sector (coordenadas),"lat -0.127, lon -78.485; dirección: Urbina Jado"
+CH00803,151088842,excluido,E2b. fuera del sector (coordenadas),"lat -0.121, lon -78.485; dirección: De los Cedros"
+CH00804,145012420,excluido,E2b. fuera del sector (coordenadas),"lat -0.126, lon -78.485; dirección: Francisco Guanona"
+CH00823,148384099,excluido,E2b. fuera del sector (coordenadas),"lat -0.152, lon -78.485; dirección: Calle Los Cactus"
+CH00980,151529883,excluido,E2b. fuera del sector (coordenadas),"lat -0.127, lon -78.485; dirección: Jose Aguas y Jaime Albuja, Conjunto Nuevo Amanecer"
+CH00146,151442934,excluido,E3. multi-unidad,casa con 2 departamentos + bodega (arriendos)
+CH00198,149928356,excluido,E3. multi-unidad,dos casas con accesos independientes
+CH00199,150655055,excluido,E3. multi-unidad,casa rentera
+CH00201,150122334,excluido,E3. multi-unidad,propiedad con dos casas
+CH00208,151409235,excluido,E3. multi-unidad,casa con 2 departamentos independientes
+CH00211,151587214,excluido,E3. multi-unidad,casa rentera
+CH00242,149409043,excluido,E3. multi-unidad,incluye 2 casas completas
+CH00251,151184999,excluido,E3. multi-unidad,"2 casas, 12 dormitorios"
+CH00382,150450978,excluido,E3. multi-unidad,casa rentera (Loma de Puengasí)
+CH00422,149509068,excluido,E3. multi-unidad,propiedad rentera 3 pisos (Puengasí)
+CH00428,149797696,excluido,E3. multi-unidad,"casa rentera, 12 dormitorios"
+CH00432,150777460,excluido,E3. multi-unidad,propiedad multifamiliar
+CH00439,150068705,excluido,E3. multi-unidad,casa principal + dos departamentos independientes
+CH00440,149645923,excluido,E3. multi-unidad,casa rentera
+CH00454,145842278,excluido,E3. multi-unidad,quinta para eventos y rentera
+CH00461,149094082,excluido,E3. multi-unidad,3 departamentos independientes
+CH00463,147063028,excluido,E3. multi-unidad,casa rentera
+CH00480,150667555,excluido,E3. multi-unidad,propiedad rentera
+CH00486,148476459,excluido,E3. multi-unidad,tres casas independientes
+CH00519,147178317,excluido,E3. multi-unidad,dos casas y un departamento
+CH00538,142384564,excluido,E3. multi-unidad,"casa rentera, comprende 4 casas"
+CH00567,151361548,excluido,E3. multi-unidad,2 departamentos + 1 mini suite
+CH00569,149182718,excluido,E3. multi-unidad,casa rentera / comercial
+CH00624,150659282,excluido,E3. multi-unidad,dos casas independientes
+CH00634,147521421,excluido,E3. multi-unidad,casa con 2 departamentos independientes
+CH00667,151476679,excluido,E3. multi-unidad,casa rentera 3 departamentos
+CH00758,150483744,excluido,E3. multi-unidad,casa rentera con 4 departamentos y local
+CH00792,150578445,excluido,E3. multi-unidad,dos casas independientes
+CH00811,151342912,excluido,E3. multi-unidad,propiedad con dos departamentos
+CH00838,151532253,excluido,E3. multi-unidad,casa rentera con dos locales comerciales
+CH00842,149559265,excluido,E3. multi-unidad,diseño multifamiliar (2 casas en 1)
+CH00852,146706916,excluido,E3. multi-unidad,4 casas independientes en 9 hectáreas
+CH00919,149277504,excluido,E3. multi-unidad,edificio de 3 departamentos y una suite
+CH00974,54332766,excluido,E3. multi-unidad,casa-quinta con 2 casas: principal de 632 m² y casa de huéspedes de 144 m²
+CH00221,150460599,excluido,E4. uso comercial,'Propiedad comercial en venta'
+CH00272,61840625,excluido,E4. uso comercial,"propiedad para clínicas, geriátricos u oficinas"
+CH00524,147760992,excluido,E4. uso comercial,'propiedad comercial' sobre la Av. General Rumiñahui
+CH00604,144532033,excluido,E4. uso comercial,clínica dental en venta
+CH00022,90161222,excluido,E5. propiedad rural / terreno grande,superficie > 5.000 m²
+CH00273,64178310,excluido,E5. propiedad rural / terreno grande,superficie > 5.000 m²
+CH00485,146564808,excluido,E5. propiedad rural / terreno grande,superficie > 5.000 m²
+CH00510,151650479,excluido,E5. propiedad rural / terreno grande,superficie > 5.000 m²
+CH00512,149965784,excluido,E5. propiedad rural / terreno grande,superficie > 5.000 m²
+CH00641,145799090,excluido,E5. propiedad rural / terreno grande,superficie > 5.000 m²
+CH00006,151577003,"corregido: lat/lon -0.2997,-78.4592 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00009,148612851,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00015,150571994,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00018,150572049,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00025,151141510,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00032,151032477,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00038,146579457,"corregido: lat/lon -0.3302,-78.4511 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00072,151416577,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00078,150370066,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00085,150002892,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00090,64789560,"corregido: lat/lon -0.3315,-78.4255 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00093,151455770,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00095,148225852,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00102,151050760,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00104,150964188,"corregido: lat/lon -0.2981,-78.4354 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00105,148635897,"corregido: lat/lon -0.2705,-78.4695 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00107,151050810,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00114,150606946,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00123,149171347,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00124,145437559,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00130,150326715,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00131,150660912,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00133,150648065,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00134,150945668,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00136,149143933,"corregido: lat/lon -0.2705,-78.4695 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00137,150434618,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00142,150327397,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00147,151213784,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00148,145756185,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00149,151077925,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00150,149463323,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00151,150221437,"corregido: lat/lon -0.2705,-78.4695 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00153,151083559,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00159,149573606,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00170,149045675,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00171,149175936,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00173,150572280,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00175,149907400,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00180,147691648,"corregido: lat/lon -0.2705,-78.4695 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00187,151043953,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00191,146733759,"corregido: lat/lon -0.2667,-78.4833 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00203,148718712,"corregido: lat/lon -0.3302,-78.4511 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00209,146383595,"corregido: lat/lon -0.2667,-78.4833 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00210,148882493,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00217,150197275,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00218,150154093,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00219,150578107,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00224,148500811,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00226,151408987,"corregido: lat/lon -0.2997,-78.4592 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00227,151394012,"corregido: lat/lon -0.2705,-78.4695 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00228,151041326,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00229,151148487,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00231,149947915,"corregido: lat/lon -0.3302,-78.4511 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00260,150178912,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00264,63539666,"corregido: lat/lon -0.3160,-78.4660 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00268,66209080,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00285,149436413,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00288,151333319,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00290,144510852,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00294,146376257,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00304,151087995,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00316,150497852,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00331,151630763,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00341,150718721,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00343,151324612,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00360,150485384,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00361,150630384,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00364,150705969,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00370,151140235,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00375,151645910,"corregido: lat/lon -0.2705,-78.4695 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00378,148584922,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00379,147734350,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00393,148895618,"corregido: lat/lon -0.2667,-78.4833 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00402,151076575,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00405,150742297,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00406,145836991,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00410,149582445,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00413,151300721,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00416,151436427,"corregido: lat/lon -0.2667,-78.4833 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00423,150778000,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00426,151047611,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00431,150692314,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00435,151474780,"corregido: lat/lon -0.3160,-78.4660 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00442,150031135,"corregido: lat/lon -0.2924,-78.4681 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00457,151372450,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00459,149106475,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00464,149590914,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00481,149382108,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00487,150507608,"corregido: lat/lon -0.3302,-78.4511 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00492,150713509,"corregido: lat/lon -0.3302,-78.4511 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00493,149655608,"corregido: lat/lon -0.3315,-78.4255 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00499,151064531,"corregido: lat/lon -0.3302,-78.4511 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00502,151395203,"corregido: lat/lon -0.3302,-78.4511 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00511,150463280,"corregido: lat/lon -0.3302,-78.4511 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00516,151589625,"corregido: lat/lon -0.3315,-78.4255 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00517,149463133,"corregido: lat/lon -0.3302,-78.4511 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00546,148518292,"corregido: lat/lon -0.3302,-78.4511 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00548,149862374,"corregido: lat/lon -0.3302,-78.4511 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00558,151405223,"corregido: lat/lon -0.3315,-78.4255 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00559,150398665,"corregido: lat/lon -0.3302,-78.4511 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00585,150794835,"corregido: lat/lon -0.3302,-78.4511 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00586,150864793,"corregido: lat/lon -0.3302,-78.4511 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00587,150135417,"corregido: lat/lon -0.3302,-78.4511 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00588,151524991,"corregido: lat/lon -0.3302,-78.4511 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00593,149462649,"corregido: lat/lon -0.3302,-78.4511 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00598,151192399,"corregido: lat/lon -0.3302,-78.4511 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00601,150878110,"corregido: lat/lon -0.3315,-78.4255 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00613,150325864,"corregido: lat/lon -0.3372,-78.4771 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00619,148791795,"corregido: lat/lon -0.3372,-78.4771 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00623,144556190,"corregido: lat/lon -0.3372,-78.4771 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00626,151298354,"corregido: lat/lon -0.2981,-78.4354 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00631,151554883,"corregido: lat/lon -0.3372,-78.4771 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00635,148620981,"corregido: lat/lon -0.3372,-78.4771 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00640,151306426,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00648,150882122,"corregido: lat/lon -0.3372,-78.4771 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00659,151199336,"corregido: lat/lon -0.2981,-78.4354 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00664,150001983,"corregido: lat/lon -0.2981,-78.4354 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00666,151454322,"corregido: lat/lon -0.2981,-78.4354 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00675,151566981,"corregido: lat/lon -0.2997,-78.4592 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00682,151124070,"corregido: lat/lon -0.2981,-78.4354 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00689,148643345,"corregido: lat/lon -0.3372,-78.4771 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00703,150746194,"corregido: lat/lon -0.2981,-78.4354 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00710,150279109,"corregido: lat/lon -0.2667,-78.4833 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00712,150222448,"corregido: lat/lon -0.2705,-78.4695 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00721,149050116,"corregido: lat/lon -0.2705,-78.4695 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00722,150037581,"corregido: lat/lon -0.2705,-78.4695 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00726,149223454,"corregido: lat/lon -0.2705,-78.4695 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00734,151124093,"corregido: lat/lon -0.2705,-78.4695 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00745,147659808,"corregido: lat/lon -0.2705,-78.4695 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00750,151411069,"corregido: lat/lon -0.2924,-78.4681 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00761,150007603,"corregido: lat/lon -0.2705,-78.4695 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00767,149303276,"corregido: lat/lon -0.2705,-78.4695 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00776,150788211,"corregido: lat/lon -0.2705,-78.4695 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00780,150026955,"corregido: lat/lon -0.2705,-78.4695 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00783,151055298,"corregido: lat/lon -0.2705,-78.4695 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00786,151620519,"corregido: lat/lon -0.2705,-78.4695 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00788,150603008,"corregido: lat/lon -0.2924,-78.4681 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00791,150093266,"corregido: lat/lon -0.2705,-78.4695 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00806,150468017,"corregido: lat/lon -0.3372,-78.4771 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00810,146268693,"corregido: lat/lon -0.3160,-78.4660 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00813,148206042,"corregido: lat/lon -0.3160,-78.4660 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00814,150562715,"corregido: lat/lon -0.3160,-78.4660 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00853,150190805,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00879,150484829,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00880,150547838,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00884,151254576,"corregido: lat/lon -0.2784,-78.5409 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00899,151257417,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00903,150949460,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00909,149702905,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00916,150435298,"corregido: lat/lon -0.2997,-78.4592 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00917,150788456,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00920,150418987,"corregido: lat/lon -0.2997,-78.4592 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00923,151200110,"corregido: lat/lon -0.3069,-78.5019 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00925,150404697,"corregido: lat/lon -0.2667,-78.4833 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00927,150867195,"corregido: lat/lon -0.2667,-78.4833 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00937,151650473,"corregido: lat/lon -0.3302,-78.4511 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00941,151118869,"corregido: lat/lon -0.2883,-78.4433 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00942,151111975,"corregido: lat/lon -0.2883,-78.4433 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00943,151119553,"corregido: lat/lon -0.2883,-78.4433 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00944,151119152,"corregido: lat/lon -0.2883,-78.4433 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00945,151112955,"corregido: lat/lon -0.2883,-78.4433 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00946,151119005,"corregido: lat/lon -0.2883,-78.4433 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00947,150749651,"corregido: lat/lon -0.3372,-78.4771 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00950,150055663,"corregido: lat/lon -0.3372,-78.4771 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00952,148785282,"corregido: lat/lon -0.3372,-78.4771 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00954,150211478,"corregido: lat/lon -0.2981,-78.4354 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00957,150153702,"corregido: lat/lon -0.2981,-78.4354 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00965,151166796,"corregido: lat/lon -0.2924,-78.4681 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00967,151432460,"corregido: lat/lon -0.2705,-78.4695 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00972,151157654,"corregido: lat/lon -0.2924,-78.4681 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00979,149302676,"corregido: lat/lon -0.2705,-78.4695 -> nan",C5. coordenada genérica,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+CH00014,151082083,"corregido: lat/lon -0.2728,-78.5362 -> nan",C6. pin fuera de Los Chillos,"el pin cae fuera de la caja del valle pero el texto ubica la vivienda en Los Chillos: pin mal puesto, se deja como faltante"
+CH00083,91474265,"corregido: lat/lon -0.2264,-78.3510 -> nan",C6. pin fuera de Los Chillos,"el pin cae fuera de la caja del valle pero el texto ubica la vivienda en Los Chillos: pin mal puesto, se deja como faltante"
+CH00144,150451281,"corregido: lat/lon -0.2070,-78.4258 -> nan",C6. pin fuera de Los Chillos,"el pin cae fuera de la caja del valle pero el texto ubica la vivienda en Los Chillos: pin mal puesto, se deja como faltante"
+CH00157,147485751,"corregido: lat/lon -0.1632,-78.4764 -> nan",C6. pin fuera de Los Chillos,"el pin cae fuera de la caja del valle pero el texto ubica la vivienda en Los Chillos: pin mal puesto, se deja como faltante"
+CH00250,149645729,"corregido: lat/lon -0.2778,-78.5403 -> nan",C6. pin fuera de Los Chillos,"el pin cae fuera de la caja del valle pero el texto ubica la vivienda en Los Chillos: pin mal puesto, se deja como faltante"
+CH00259,144401119,"corregido: lat/lon -0.2265,-78.3794 -> nan",C6. pin fuera de Los Chillos,"el pin cae fuera de la caja del valle pero el texto ubica la vivienda en Los Chillos: pin mal puesto, se deja como faltante"
+CH00269,65568324,"corregido: lat/lon -0.1904,-78.4983 -> nan",C6. pin fuera de Los Chillos,"el pin cae fuera de la caja del valle pero el texto ubica la vivienda en Los Chillos: pin mal puesto, se deja como faltante"
+CH00336,67035585,"corregido: lat/lon -0.2399,-78.4895 -> nan",C6. pin fuera de Los Chillos,"el pin cae fuera de la caja del valle pero el texto ubica la vivienda en Los Chillos: pin mal puesto, se deja como faltante"
+CH00389,149752622,"corregido: lat/lon -0.2545,-78.5468 -> nan",C6. pin fuera de Los Chillos,"el pin cae fuera de la caja del valle pero el texto ubica la vivienda en Los Chillos: pin mal puesto, se deja como faltante"
+CH00407,150850716,"corregido: lat/lon -0.2876,-78.5317 -> nan",C6. pin fuera de Los Chillos,"el pin cae fuera de la caja del valle pero el texto ubica la vivienda en Los Chillos: pin mal puesto, se deja como faltante"
+CH00564,149998752,"corregido: lat/lon -0.2686,-78.5402 -> nan",C6. pin fuera de Los Chillos,"el pin cae fuera de la caja del valle pero el texto ubica la vivienda en Los Chillos: pin mal puesto, se deja como faltante"
+CH00629,150624444,"corregido: lat/lon -0.1083,-78.5041 -> nan",C6. pin fuera de Los Chillos,"el pin cae fuera de la caja del valle pero el texto ubica la vivienda en Los Chillos: pin mal puesto, se deja como faltante"
+CH00665,151468146,"corregido: lat/lon -0.2282,-78.4060 -> nan",C6. pin fuera de Los Chillos,"el pin cae fuera de la caja del valle pero el texto ubica la vivienda en Los Chillos: pin mal puesto, se deja como faltante"
+CH00699,147906077,"corregido: lat/lon -0.2071,-78.4370 -> nan",C6. pin fuera de Los Chillos,"el pin cae fuera de la caja del valle pero el texto ubica la vivienda en Los Chillos: pin mal puesto, se deja como faltante"
+CH00748,149149209,"corregido: lat/lon -0.2233,-78.5141 -> nan",C6. pin fuera de Los Chillos,"el pin cae fuera de la caja del valle pero el texto ubica la vivienda en Los Chillos: pin mal puesto, se deja como faltante"
+CH00755,149254342,"corregido: lat/lon -0.3104,-78.5563 -> nan",C6. pin fuera de Los Chillos,"el pin cae fuera de la caja del valle pero el texto ubica la vivienda en Los Chillos: pin mal puesto, se deja como faltante"
+CH00934,150591193,"corregido: lat/lon -0.2740,-78.5425 -> nan",C6. pin fuera de Los Chillos,"el pin cae fuera de la caja del valle pero el texto ubica la vivienda en Los Chillos: pin mal puesto, se deja como faltante"
+CH00975,149317543,"corregido: lat/lon -0.2876,-78.5317 -> nan",C6. pin fuera de Los Chillos,"el pin cae fuera de la caja del valle pero el texto ubica la vivienda en Los Chillos: pin mal puesto, se deja como faltante"
+CH00983,151472424,"corregido: lat/lon -0.1083,-78.5041 -> nan",C6. pin fuera de Los Chillos,"el pin cae fuera de la caja del valle pero el texto ubica la vivienda en Los Chillos: pin mal puesto, se deja como faltante"

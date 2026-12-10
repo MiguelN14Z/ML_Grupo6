@@ -1,0 +1,278 @@
+Diccionario de datos — data/dataset_limpio.csv
+==============================================
+
+(data/dataset_limpio.csv es el resultado de scraping/limpieza.py sobre el archivo intermedio
+dataset_los_chillos.csv que genera scraping/unir.py; tiene sus mismas columnas más es_suite,
+parroquia_origen, id_anuncio y coord_confiable.)
+
+Una fila = un inmueble (casa o departamento) en venta en el Valle de los Chillos. Si el mismo
+inmueble aparecía en varios anuncios o portales, quedó una sola fila (ver n_publicaciones y urls).
+
+Faltante vs. cero: una celda vacía (NaN) significa que el portal no publicó ese dato. Un 0 solo
+aparece cuando el portal lo publicó así (p. ej. antigüedad "A estrenar" = 0 años). Nunca se rellenó
+un faltante con 0.
+
+* id_inmueble
+    Tipo: texto
+    Unidad: —
+    Definición: Identificador asignado en la deduplicación (CH00001, …). No usar como predictor.
+    Fuente(s): calculado
+
+* tipo
+    Tipo: categórica
+    Unidad: —
+    Definición: casa o departamento. Se toma de la categoría de búsqueda del portal (Plusvalía,
+      Properati) o del campo type (RE/MAX); se excluye si la ficha contradice la categoría.
+    Fuente(s): todas
+
+* precio_usd
+    Tipo: numérica
+    Unidad: USD
+    Definición: Variable objetivo. Precio de oferta publicado. No es precio de cierre ni avalúo.
+    Fuente(s): todas
+
+* area_construccion_m2
+    Tipo: numérica
+    Unidad: m²
+    Definición: Área construida/cubierta ("m² cub." en Plusvalía, dimensionCovered en RE/MAX).
+    Fuente(s): Plusvalía, RE/MAX
+
+* area_terreno_m2
+    Tipo: numérica
+    Unidad: m²
+    Definición: Área del terreno (dimensionLand).
+    Fuente(s): RE/MAX
+
+* area_total_portal_m2
+    Tipo: numérica
+    Unidad: m²
+    Definición: "Superficie total" según el portal. Ambigua: en casas de Plusvalía suele ser el
+      terreno; a veces es menor que el área cubierta.
+    Fuente(s): Plusvalía, RE/MAX
+
+* area_sin_definir_m2
+    Tipo: numérica
+    Unidad: m²
+    Definición: Área que Properati publica sin decir si es construida o total.
+    Fuente(s): Properati
+
+* area_construccion_desc_m2
+    Tipo: numérica
+    Unidad: m²
+    Definición: Área de construcción escrita en la descripción ("área de construcción: 140 m²"). Se
+      extrae con expresión regular; puede tener errores.
+    Fuente(s): calculado (texto)
+
+* area_terreno_desc_m2
+    Tipo: numérica
+    Unidad: m²
+    Definición: Área de terreno escrita en la descripción ("820 m² de terreno").
+    Fuente(s): calculado (texto)
+
+* dormitorios
+    Tipo: numérica
+    Unidad: conteo
+    Definición: Número de dormitorios/habitaciones.
+    Fuente(s): todas
+
+* banos_completos
+    Tipo: numérica
+    Unidad: conteo
+    Definición: Baños completos. En Properati, la tarjeta "2,5 baños" se lee como 2 completos + 1
+      medio.
+    Fuente(s): todas
+
+* medios_banos
+    Tipo: numérica
+    Unidad: conteo
+    Definición: Medios baños (baño social sin ducha). Vacío = no publicado (no significa 0).
+    Fuente(s): Plusvalía, Properati
+
+* estacionamientos
+    Tipo: numérica
+    Unidad: conteo
+    Definición: Número de estacionamientos.
+    Fuente(s): Plusvalía
+
+* tiene_estacionamiento
+    Tipo: booleana
+    Unidad: —
+    Definición: True si el portal indica estacionamiento/garage; False solo si dice 0; vacío si no
+      lo menciona.
+    Fuente(s): Plusvalía, Properati
+
+* antiguedad_anios
+    Tipo: numérica
+    Unidad: años
+    Definición: Antigüedad publicada ("A estrenar" = 0). En Properati puede venir de la descripción
+      ("7 años de antigüedad").
+    Fuente(s): Plusvalía, Properati (fichas)
+
+* planta
+    Tipo: numérica
+    Unidad: piso
+    Definición: Piso del departamento.
+    Fuente(s): Properati (fichas)
+
+* parroquia
+    Tipo: categórica
+    Unidad: —
+    Definición: Parroquia normalizada (Conocoto, Alangasí, Sangolquí, San Rafael, …). "Los Chillos
+      (sin parroquia)" / "Rumiñahui (sin parroquia)" cuando el portal solo da la zona general.
+    Fuente(s): todas
+
+* parroquia_origen
+    Tipo: categórica
+    Unidad: —
+    Definición: portal (la dio el portal), texto (se dedujo de la dirección o del inicio de la
+      descripción) o sin dato.
+    Fuente(s): calculado
+
+* es_suite
+    Tipo: booleana
+    Unidad: —
+    Definición: Departamento anunciado como suite (unidad pequeña, normalmente de 1 dormitorio). Se
+      mantiene como departamento.
+    Fuente(s): calculado
+
+* id_anuncio
+    Tipo: texto
+    Unidad: —
+    Definición: Id del primer anuncio en el portal (trazabilidad). No usar como predictor.
+    Fuente(s): Plusvalía
+
+* barrio
+    Tipo: texto
+    Unidad: —
+    Definición: Barrio, urbanización o calle publicada.
+    Fuente(s): todas
+
+* etiqueta_portal
+    Tipo: texto
+    Unidad: —
+    Definición: Ubicación tal como la publica el portal (trazabilidad).
+    Fuente(s): todas
+
+* lat, lon
+    Tipo: numérica
+    Unidad: grados WGS84
+    Definición: Coordenadas del pin del mapa en la ficha de Plusvalía (campos mapLatOf/mapLngOf,
+      codificados en base64). Se dejan vacías si son un punto genérico del portal (C5) o caen fuera
+      del valle (C6).
+    Fuente(s): Plusvalía (fichas)
+
+* coord_confiable
+    Tipo: booleana
+    Unidad: —
+    Definición: True si el anuncio tiene coordenadas y no fueron anuladas por C5 ni C6.
+    Fuente(s): calculado
+
+* caracteristicas
+    Tipo: texto (JSON)
+    Unidad: —
+    Definición: Bloque de características generales de la ficha, {categoría: ["etiqueta" o
+      "etiqueta=valor"]}.
+    Fuente(s): Plusvalía (fichas)
+
+* car_* (binarias, p. ej. car_piscina, car_cisterna, car_guardiania_seguridad_privada)
+    Tipo: booleana
+    Unidad: —
+    Definición: La ficha marca esa característica. Solo se crean las que aparecen en al menos 10 %
+      de las fichas con bloque de características. Vacío si la ficha no tiene ese bloque (no se
+      sabe).
+    Fuente(s): calculado (fichas)
+
+* car_numero_pisos, car_niveles
+    Tipo: numérica
+    Unidad: conteo
+    Definición: Número de pisos y niveles construidos según la ficha; vacío si no se publica (un 0
+      se trata como faltante).
+    Fuente(s): Plusvalía (fichas)
+
+* car_balcones, car_bodegas, car_closets
+    Tipo: numérica
+    Unidad: conteo
+    Definición: Conteos de la ficha; si la ficha tiene características pero no menciona el elemento,
+      se asume 0.
+    Fuente(s): Plusvalía (fichas)
+
+* car_precio_negociable
+    Tipo: booleana
+    Unidad: —
+    Definición: La ficha indica precio negociable. Es información sobre el precio: no usar como
+      predictor.
+    Fuente(s): Plusvalía (fichas)
+
+* kw_piscina, kw_jardin, kw_conjunto_cerrado, kw_seguridad, kw_bbq, kw_terraza, kw_estudio,
+  kw_chimenea, kw_a_estrenar
+    Tipo: booleana
+    Unidad: —
+    Definición: Menciona la característica en la descripción o amenidades. Vacío si el anuncio no
+      tiene descripción (no se sabe).
+    Fuente(s): calculado
+
+* amenidades
+    Tipo: texto
+    Unidad: —
+    Definición: Lista de amenidades separadas por |.
+    Fuente(s): Properati (fichas)
+
+* descripcion
+    Tipo: texto
+    Unidad: —
+    Definición: Descripción del anuncio sin teléfonos, correos, enlaces ni la firma final del agente
+      (se corta desde "Ver datos", "Cbr.", "Asesora inmobiliaria", etc.). Puede quedar algún nombre
+      propio en el texto libre.
+    Fuente(s): Plusvalía, Properati
+
+* descripcion_sin_precio
+    Tipo: texto
+    Unidad: —
+    Definición: Igual, pero sin montos ni menciones del precio (para usarla como predictor sin fuga
+      de información).
+    Fuente(s): calculado
+
+* fuentes
+    Tipo: texto
+    Unidad: —
+    Definición: Portales donde apareció el inmueble (plusvalia|properati|remax).
+    Fuente(s): calculado
+
+* n_publicaciones
+    Tipo: numérica
+    Unidad: conteo
+    Definición: Número de anuncios que se unieron en esta fila.
+    Fuente(s): calculado
+
+* urls
+    Tipo: texto
+    Unidad: —
+    Definición: URLs de los anuncios (trazabilidad). No usar como predictor.
+    Fuente(s): todas
+
+* fecha_extraccion
+    Tipo: fecha
+    Unidad: AAAA-MM-DD
+    Definición: Fecha más reciente en que se leyó el inmueble.
+    Fuente(s): todas
+
+Columnas que NO deben usarse como predictores
+---------------------------------------------
+
+precio_usd (es la respuesta), cualquier variable calculada con el precio (p. ej. precio/m²),
+car_precio_negociable, id_inmueble, urls, etiqueta_portal (texto libre que puede repetir la URL),
+descripcion (contiene precios; usar descripcion_sin_precio), fuentes, n_publicaciones,
+fecha_extraccion.
+
+Otros archivos
+--------------
+
+- data/bitacora_filtros.csv: registros antes y después de cada filtro y de la deduplicación.
+- data/bitacora_limpieza.csv: registros antes y después de cada paso de limpieza, con su criterio.
+- data/registros_modificados.csv: cada inmueble corregido o excluido en la limpieza, con el paso y
+  el motivo.
+
+Al correr el scraping también se generan archivos intermedios que no se incluyen en la entrega
+porque se pueden regenerar: data/raw/ (lo leído de cada portal), data/dataset_los_chillos.csv (antes
+de la limpieza), data/publicaciones.csv (una fila por anuncio, para auditar la deduplicación) y
+data/resumen_calidad.md.

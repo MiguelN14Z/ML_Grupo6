@@ -1,0 +1,9 @@
+fuente,paso,registros_antes,registros_despues,eliminados,criterio
+plusvalia,1. filas leídas,1001,1001,0,tarjetas leídas en todas las búsquedas
+plusvalia,2. duplicados de búsqueda,1001,999,2,mismo id en dos búsquedas (p. ej. 'los-chillos' y 'conocoto')
+plusvalia,3. proyectos,999,995,4,tarjeta 'posting DEVELOPMENT' (rango de precios)
+plusvalia,4. operación,995,995,0,todas las búsquedas son /venta/
+plusvalia,5. tipo de inmueble,995,995,0,categoría de búsqueda casas/departamentos; se excluye si la ficha (JSON-LD) dice otro tipo
+plusvalia,6. fuera del sector,995,995,0,etiqueta de zona en config.PLUSVALIA_ZONAS_INCLUIDAS
+plusvalia,7. sin precio USD,995,995,0,precio publicado en USD (> 0)
+todas,8. mismo inmueble (entre y dentro de portales),995,985,10,"mismo tipo, precio y dormitorios, sin contradicción en baños/estacionamientos; mismo portal: área ±1 % y descripción ≥ 50 % similar; portales distintos: área ±3 % o coordenadas a < 150 m"

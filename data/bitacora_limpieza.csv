@@ -1,0 +1,28 @@
+paso,registros_antes,registros_despues,afectados,criterio
+C1. area_construccion_m2 = precio,985,985,0,el área es idéntica al precio: se copió el precio en el campo de área
+C1. area_total_portal_m2 = precio,985,985,1,el área es idéntica al precio: se copió el precio en el campo de área
+C1. area_terreno_m2 = precio,985,985,0,el área es idéntica al precio: se copió el precio en el campo de área
+C2. area_construccion_m2 escala,985,985,2,área ≥ 10.000 m² en vivienda < USD 400.000: el decimal se leyó como miles (171.84 -> 171840)
+C2. area_total_portal_m2 escala,985,985,2,área ≥ 10.000 m² en vivienda < USD 400.000: el decimal se leyó como miles (171.84 -> 171840)
+C2. area_terreno_m2 escala,985,985,0,área ≥ 10.000 m² en vivienda < USD 400.000: el decimal se leyó como miles (171.84 -> 171840)
+C3. area_construccion_m2 mínima,985,985,1,área < 15 m²: error de captura (p. ej. 1 m²)
+C3. area_total_portal_m2 mínima,985,985,1,área < 15 m²: error de captura (p. ej. 1 m²)
+C3. area_terreno_m2 mínima,985,985,0,área < 15 m²: error de captura (p. ej. 1 m²)
+C4. revisión manual (area_construccion_m2),985,985,1,la descripción dice 133.81 m² de área habitable
+C4. revisión manual (dormitorios),985,985,1,20 dormitorios no es coherente con 325 m²; se deja como faltante
+C4. revisión manual (tipo),985,985,1,"categoría casa, pero el anuncio es un departamento de 96 m²"
+C4. revisión manual (tipo),985,985,1,"categoría departamento, pero es una 'casa unifamiliar de tres plantas'"
+C4. revisión manual (tipo),985,985,1,"categoría departamento, pero es una 'quinta de lujo' de 841 m² en 5.000 m² de terreno"
+C4. revisión manual (tipo),985,985,1,"categoría departamento, pero es una casa dentro de un 'conjunto privado de seis casas'"
+C4. revisión manual (tipo),985,985,1,"categoría departamento, pero es una 'quinta tradicional con jardines amplios'"
+C4. revisión manual (tipo),985,985,1,"categoría departamento, pero es una 'amplia y cómoda casa' en Coopedac, Sangolquí"
+E1. precio no plausible,985,984,1,precio < USD 10.000
+E2. fuera del sector,984,979,5,la descripción ubica el inmueble fuera de Los Chillos (revisión manual)
+E2b. fuera del sector (coordenadas),979,971,8,pin del mapa al norte de lat -0.22 (Quito urbano) y ni la dirección ni la descripción mencionan un lugar de Los Chillos (p. ej. la etiqueta 'Rumiñahui' de Plusvalía incluye el barrio La Rumiñahui del norte de Quito)
+E3. multi-unidad,971,937,34,varias viviendas vendidas juntas o casa rentera (revisión manual de candidatos por palabras clave)
+E4. uso comercial,937,933,4,"el anuncio ofrece una propiedad comercial, no una vivienda (revisión manual)"
+E5. propiedad rural / terreno grande,933,927,6,superficie o terreno > 5.000 m² (finca. hacienda o lote para proyecto)
+E6. registro inconsistente,927,927,0,datos estructurados contradicen la descripción y no se puede saber cuál es correcto
+C5. coordenada genérica,927,927,171,la misma coordenada exacta aparece en >= 5 anuncios (punto por defecto del portal): se deja como faltante
+C6. pin fuera de Los Chillos,927,927,19,"el pin cae fuera de la caja del valle pero el texto ubica la vivienda en Los Chillos: pin mal puesto, se deja como faltante"
+D1. parroquia desde el texto,927,927,161,si el portal no da parroquia y la dirección o el inicio de la descripción menciona una sola parroquia o sector conocido
