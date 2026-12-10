@@ -117,19 +117,7 @@ Otros hallazgos del EDA:
 
 ## 4. Metodología
 
-```mermaid
-flowchart LR
-    A[Scraping<br/>Plusvalía] --> B[Filtros y<br/>deduplicación]
-    B --> C[Limpieza<br/>927 viviendas]
-    C --> D[Partición<br/>737 / 186]
-    D --> E[Pipelines sklearn<br/>imputación · escalado · one-hot<br/>SelectPercentile f_regression]
-    E --> F[Optuna +<br/>RepeatedKFold 5×2]
-    F --> G[Ridge vs. RF<br/>Wilcoxon]
-    F --> H[Extensión:<br/>comparables + kernel]
-    G --> I[Selección por<br/>validación]
-    H --> I
-    I --> J[Evaluación única<br/>en prueba]
-```
+![Flujo del proyecto](figuras/flujo_metodologia.png)
 
 ### 4.1 Partición y protocolo
 
