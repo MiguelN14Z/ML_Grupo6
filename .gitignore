@@ -1,0 +1,5 @@
+# Datos crudos y estado de los scrapers (el repo debe ser PRIVADO de todas formas)
+data/raw/
+*_state.json
+__pycache__/
+.ipynb_checkpoints/
